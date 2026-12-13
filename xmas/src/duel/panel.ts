@@ -1,20 +1,18 @@
 import { clamp01 } from "../core/ease";
 import { SCALE } from "../finale/flat";
 import { t } from "../i18n";
+import { drawLife, writeLife } from "./life";
 import { C, dashes, drawPill } from "./paint";
 import { at, BULBS } from "./score";
 import { strikeOf } from "./strike";
-import { HP, type World } from "./world";
+import type { World } from "./world";
 
-const ROW = 187;
 const BUTTON = { x: 157, y: 198, w: 70, h: 15 } as const;
 
 export function drawPanel(w: World): void {
-  const { p, hp } = w;
+  const { p } = w;
   const strike = strikeOf(w);
-  const bar = 48;
-  p.rect(166, ROW, bar, 7, "#7a1020");
-  p.rect(166, ROW, Math.round((bar * hp) / HP), 7, C.y);
+  drawLife(w);
   if (w.t > at(BULBS)) return;
   const lit = strike && !strike.hit;
   const ink = lit ? C.y : "#a4602a";
@@ -43,10 +41,7 @@ function told({ t: now, heavy }: World): string {
 export function writePanel(w: World, hi: CanvasRenderingContext2D): void {
   const S = SCALE;
   const strike = strikeOf(w);
-  hi.font = `${t.size(8) * S}px "Pixelify Sans", monospace`;
-  hi.fillStyle = "#fff";
-  hi.fillText(t.duelYou, 142 * S, (ROW + 6.5) * S);
-  hi.fillText(`${w.hp} / ${HP}`, 220 * S, (ROW + 6.5) * S);
+  writeLife(w, hi);
   if (w.t > at(BULBS)) return;
   hi.fillStyle = strike && !strike.hit ? C.y : "#a4602a";
   hi.font = `${t.size(9) * S}px "Pixelify Sans", monospace`;

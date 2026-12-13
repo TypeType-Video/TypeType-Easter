@@ -30,7 +30,7 @@ const HEART = [
 ] as const;
 const ROWS = [0, 0, 1, 2, 3, 4, 5] as const;
 
-function drawHeart({ p }: World, x: number, y: number): void {
+export function drawHeart({ p }: World, x: number, y: number): void {
   HEART.forEach(([from, wide], i) => {
     p.rect(x - 3 + from, y - 3 + (ROWS[i] ?? 0), wide, 1, C.r);
   });
@@ -58,7 +58,7 @@ export function cures(w: World): void {
     const y = Math.round(box.y + box.h * down + Math.sin(t * 5));
     if (Math.hypot(pill.x - x, pill.y - y) < REACH[kind]) {
       w.heard.add(taken);
-      w.hp = Math.min(HP, w.hp + GIVES[kind]);
+      w.hp = Math.max(w.hp, Math.min(HP, w.hp + GIVES[kind]));
       burst(w, x, y, 12, kind === "heart" ? C.r : C.g);
       return;
     }

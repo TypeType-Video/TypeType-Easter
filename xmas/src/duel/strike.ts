@@ -8,7 +8,7 @@ const READY = 4 * STEP;
 const SWEEP = { from: 6 * STEP, long: 17 * STEP } as const;
 const LAND = 0.3;
 const LAST = STRIKES.length - 1;
-const PRESS = ["Space", "Enter", "KeyJ", "KeyE", "KeyF"];
+export const PRESS = ["Space", "Enter", "KeyJ", "KeyE", "KeyF"];
 
 export type Strike = {
   readonly turn: number;

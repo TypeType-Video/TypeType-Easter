@@ -2,41 +2,16 @@ import { clamp01, mix, settle } from "../core/ease";
 import { SCALE } from "../finale/flat";
 import { t } from "../i18n";
 import { fail } from "../mercy";
-import { boxAt } from "./box";
+import { ASK } from "./ask";
+import { type Box, boxAt, FIRST as ROOM } from "./box";
 import { BIG, drawBits, drawHalves, shatter } from "./broken";
+import { createHelp, PLENTY } from "./help";
+import { FIRST, HELP, type Times, timesOf } from "./lost-times";
 import { C, clear, type Paint } from "./paint";
 import { at, STRIKES } from "./score";
 import type { DuelSong } from "./song";
 import { HP, type World } from "./world";
 
-type Times = {
-  readonly near: number;
-  readonly crack: number;
-  readonly burst: number;
-  readonly hang: number;
-  readonly pull: number;
-  readonly whole: number;
-  readonly end: number;
-};
-
-const FIRST: Times = {
-  near: 0.9,
-  crack: 1.5,
-  burst: 3,
-  hang: 4.6,
-  pull: 7,
-  whole: 7.9,
-  end: 8.8,
-};
-const AGAIN: Times = {
-  near: 0.4,
-  crack: 0.7,
-  burst: 1.6,
-  hang: 2.6,
-  pull: 2.9,
-  whole: 3.5,
-  end: 4.1,
-};
 const WORDS = t.pillRefuses;
 const LETTERS = 13 * t.pace;
 const BREATH = 0.5;
@@ -79,6 +54,8 @@ function grow(p: Paint, { box, pill }: World, k: number): void {
 
 export function createLost(song: DuelSong): Lost {
   const state = { age: -1, bar: 0, deaths: 0, bits: shatter() };
+  const help = createHelp();
+  const next: Box = { ...ROOM };
   const scene = (w: World, age: number, times: Times): void => {
     const { p, pill } = w;
     clear(p);
@@ -116,11 +93,13 @@ export function createLost(song: DuelSong): Lost {
         deaths: state.deaths + 1,
         bits: shatter(),
       });
+      help.start();
       fail("duel");
       song.choke();
     },
     update(w, dt) {
-      const times = state.deaths > 1 ? AGAIN : FIRST;
+      const times = timesOf(state.deaths);
+      const asked = times === HELP;
       const before = state.age;
       state.age += dt;
       const passed = (when: number): boolean => before < when && state.age >= when;
@@ -129,16 +108,22 @@ export function createLost(song: DuelSong): Lost {
       if (passed(times.whole - 0.5)) w.noises.play("recolle", 0.9);
       if (passed(times.whole)) {
         w.noises.play("clac", 0.8);
-        boxAt(at(state.bar), w.box);
+        boxAt(at(state.bar), next);
+        Object.assign(w.box, asked ? ASK : next);
       }
-      scene(w, state.age, times);
-      const hi = w.flat.blit(0, 0);
+      w.flat.spill(0, 0);
+      scene(w, Math.min(state.age, times.end), times);
+      if (asked) help.play(w, dt, state.age, next);
+      const jolted = (): number => (asked ? (Math.random() - 0.5) * 2 * w.shake : 0);
+      const hi = w.flat.blit(jolted(), jolted());
+      if (asked) help.write(w, hi, state.age);
       if (times === FIRST && state.age > times.hang && state.age < times.end)
         say(hi, state.age - times.hang - BREATH, 1 - clamp01((state.age - times.whole) / 0.3));
       w.flat.show();
-      if (state.age < times.end) return null;
+      if (asked ? !help.over() : state.age < times.end) return null;
       state.age = -1;
       forget(w, state.bar);
+      if (asked && help.accepted) w.hp = PLENTY;
       song.seek(state.bar);
       return state.bar;
     },

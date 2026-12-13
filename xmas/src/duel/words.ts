@@ -11,7 +11,7 @@ type Line = {
   readonly words: readonly [string, string];
 };
 
-const SPEED = 18 * t.pace;
+export const SPEED = 18 * t.pace;
 const HELLO: Line = { id: "hello", from: at(0), long: 2, words: t.hello };
 const FAREWELL: Line = {
   id: "bye",
@@ -39,11 +39,14 @@ function lineOf(w: World): Line | null {
   return [HELLO, FAREWELL].find(({ from, long }) => w.t >= from && w.t < from + long) ?? null;
 }
 
-export function speak(w: World, hi: CanvasRenderingContext2D): void {
-  const line = lineOf(w);
-  if (!line || w.t < line.from || w.heard.has(`told ${line.id}`)) return;
-  const [a, b] = line.words;
-  const shown = Math.floor((w.t - line.from) * SPEED);
+type Said = {
+  readonly id: string;
+  readonly words: readonly [string, string];
+  readonly shown: number;
+};
+
+export function bubble(w: World, hi: CanvasRenderingContext2D, { id, words, shown }: Said): void {
+  const [a, b] = words;
   const S = SCALE;
   hi.font = `${t.size(9) * S}px "Pixelify Sans", monospace`;
   const wide = Math.ceil(Math.max(hi.measureText(a).width, hi.measureText(b).width) / S) + 14;
@@ -59,12 +62,19 @@ export function speak(w: World, hi: CanvasRenderingContext2D): void {
   hi.fillStyle = "#000";
   hi.fillText(a.slice(0, shown), (x + 7) * S, (y + 13) * S);
   hi.fillText(b.slice(0, Math.max(0, shown - a.length)), (x + 7) * S, (y + 25) * S);
-  const key = `${line.id}${shown}`;
+  const key = `${id}${shown}`;
   const letter = `${a}${b}`.charAt(shown - 1);
   if (shown < 1 || w.heard.has(key) || !/\p{L}/u.test(letter)) return;
   w.heard.add(key);
   const voice = (["voix-1", "voix-2", "voix-3"] as const)[(letter.charCodeAt(0) * 7 + shown) % 3];
   w.noises.play(voice ?? "voix-1", 0.75, 0.15);
+}
+
+export function speak(w: World, hi: CanvasRenderingContext2D): void {
+  const line = lineOf(w);
+  if (!line || w.t < line.from || w.heard.has(`told ${line.id}`)) return;
+  const shown = Math.floor((w.t - line.from) * SPEED);
+  bubble(w, hi, { id: line.id, words: line.words, shown });
 }
 
 export function showDamage(w: World, hi: CanvasRenderingContext2D): void {
