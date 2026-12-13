@@ -8,7 +8,7 @@ const STYLE = `
 .finale-hud .right { right: 3%; text-align: right; }
 .finale-hud .middle { position: absolute; left: 0; right: 0; top: 36%; text-align: center; font-size: clamp(40px, 8vw, 120px); }
 .finale-hud .under { position: absolute; left: 0; right: 0; top: 56%; text-align: center; font-size: clamp(16px, 2.2vw, 30px); opacity: 0.9; }
-.finale-hud .foot { position: absolute; left: 0; right: 0; bottom: 4%; text-align: center; font-size: clamp(13px, 1.5vw, 20px); opacity: 0.75; }`;
+.finale-hud .foot { position: absolute; left: 0; right: 0; bottom: 4%; text-align: center; font-size: clamp(13px, 1.5vw, 22px); opacity: 0.9; }`;
 
 export type Hud = {
   show(on: boolean): void;

@@ -73,7 +73,7 @@ export function tellFight(
   const { him, live } = w;
   hud.set({
     under: ended >= 0 && !last ? t.roundOf(live.round + 1, ROUNDS) : "",
-    foot: live.up >= 0 && live.clock < live.up + 4.5 ? t.fightFoot : "",
+    foot: live.up >= 0 && !taken ? t.fightFoot : "",
   });
   if (live.up < 0) return "";
   if (live.clock < live.up + 1.1 && ended < 0)
