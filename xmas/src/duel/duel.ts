@@ -3,7 +3,6 @@ import { CUES } from "../drag/drag-time";
 import type { ScreenLook } from "../ending/screen";
 import { createFlat, type Flat, H, W } from "../finale/flat";
 import { createKeys } from "../finale/keys";
-import { START_ACT } from "../nearly";
 import { arrive, CLAC, CLOSED } from "./arrive";
 import { beams } from "./beams";
 import { lanes, rain, ring } from "./blades";
@@ -18,7 +17,7 @@ import type { Noises } from "./noise";
 import { C, clear, createPaint } from "./paint";
 import { drawPanel, writePanel } from "./panel";
 import { heavyAt, hurtPill, movePill, showPill } from "./pill";
-import { ACTS, actAt, at, WHITE } from "./score";
+import { actAt, at, WHITE } from "./score";
 import { slams } from "./slams";
 import { ATTACK, type DuelSong } from "./song";
 import { drawSparks } from "./sparks";
@@ -32,7 +31,6 @@ export type Duel = {
   readonly flat: Flat;
   readonly ending: number;
   begin(): void;
-  finish(): void;
   update(dt: number, look: ScreenLook): void;
 };
 
@@ -97,12 +95,6 @@ export function createDuel(song: DuelSong, noises: Noises): Duel {
   const foe = createFoe();
   const lost = createLost(song);
   const state = { time: 0 };
-  const leap = (bar: number): void => {
-    forget(w, bar);
-    song.seek(bar);
-    state.time = ATTACK + at(bar);
-  };
-  Object.assign(window, { __duel: { w, time: () => state.time, leap } });
   const frame = (look: ScreenLook): void => {
     const { p, pill, box, t, dt } = w;
     w.act = actAt(t);
@@ -137,15 +129,12 @@ export function createDuel(song: DuelSong, noises: Noises): Duel {
     get ending() {
       return (w.t - at(WHITE)) / (OVER - at(WHITE));
     },
-    finish: () => leap(40),
     begin() {
       forget(w, 0);
       foe.calm();
       w.keys.frame();
       if (song.time < 0) song.drop(CUES.over);
       state.time = song.time;
-      const act = ACTS[START_ACT - 1];
-      if (act && START_ACT > 1) leap(act.bar);
     },
     update(dt, look) {
       if (lost.on) {

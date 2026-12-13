@@ -28,7 +28,6 @@ import {
   whiteOut,
   whiteView,
 } from "./finale-live";
-import { createMotion } from "./finale-motion";
 import { createReleaser } from "./finale-release";
 import { trialRuns } from "./finale-runs";
 import { createHud } from "./hud";
@@ -36,7 +35,6 @@ import { createRaceSong } from "./race-song";
 import { createSfx } from "./sfx";
 import { createTrialMix } from "./trial-mix";
 
-const MOVING = 4;
 const QUIET = 3;
 export type Finale = {
   readonly over: boolean;
@@ -82,11 +80,8 @@ export async function createFinale(
     whiteIn: 0,
     over: false,
   };
-  const motion = createMotion();
   const releaser = createReleaser([race, fight], [duel.flat.scene, home.scene]);
   const bar = (): number => (music.route?.where(clock.heard()) ?? 0) / 16;
-  const api = { stage: live.stage, bar: 0, moving: false, eye: motion.eye, aim: motion.aim };
-  Object.assign(window, { __finale: api });
   const floor = (trial: Trial): number | null => floorOf(live, trial, bar());
   const enter = (next: Stage): void => {
     live.stage = next;
@@ -115,12 +110,6 @@ export async function createFinale(
     music.route?.leave(REPRISES[trial] + OUT, next ? held(next) : undefined);
   };
   const runs = trialRuns(trials, hud, floor, music, clock, sound.song);
-  Object.assign(api, {
-    finish: () =>
-      live.stage === "duel"
-        ? duel.finish()
-        : live.stage !== "home" && win(live.stage, runs[live.stage].next),
-  });
   return {
     get over() {
       return live.over;
@@ -149,17 +138,13 @@ export async function createFinale(
       const from = live.stage;
       const view = step(dt, look);
       const cut = live.stage !== from;
-      const shown = motion.view(view);
-      api.moving = live.left >= 0 || live.since < MOVING;
-      return (cut ? from : live.stage) === "fight" ? fight.present(shown) : shown;
+      return (cut ? from : live.stage) === "fight" ? fight.present(view) : view;
     },
   };
   function step(dt: number, look: ScreenLook): View {
     live.time += dt;
     live.since += dt;
     const b = bar();
-    api.stage = live.stage;
-    api.bar = b;
     if (live.since > RELEASE_AFTER) releaser.upTo(PLAYED[live.stage]);
     const carried = 1 - settle(live.since / CARRY);
     look.red = Math.max(look.red, live.carryRed * carried);

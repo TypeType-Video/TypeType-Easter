@@ -3,26 +3,22 @@ import { HATCH_Z } from "./burrow";
 import { due } from "./core/cadence";
 import { lockPointer } from "./core/pointer-lock";
 import { seeded } from "./core/random";
-import { indices } from "./core/range";
 import { PACE, pace } from "./core/slices";
 import { wakeAudio } from "./earth-audio";
-import { BOOST } from "./earth-keys";
 import { buryAt } from "./earth-land";
 import { moveOnEarth } from "./earth-move";
 import { createEarthRun, freshLive, type Game } from "./earth-run";
 import { viewOnEarth } from "./earth-view";
-import { DOOR_Z } from "./flesh-earth";
 import { atmosphere } from "./hall";
 import { t } from "./i18n";
 import { startOf, travel } from "./journey";
 import { element, followWindow } from "./page";
 import { createPath } from "./path";
 import { createPause } from "./pause";
+import { type Place, place, readPlace, zoneNamed } from "./place";
 import { createPortal } from "./portal";
-import { resumeTrial } from "./resume";
 import { createRoom } from "./room";
 import { createStage } from "./stage";
-import { startFromQuery } from "./start-query";
 import { createWorldMemory } from "./world-memory";
 
 const canvas = element("scene", HTMLCanvasElement);
@@ -35,29 +31,29 @@ const { renderer, resolution, scene, camera } = createStage(canvas);
 
 atmosphere(scene);
 const room = createRoom(scene, renderer);
-resumeTrial();
-const query = new URLSearchParams(location.search);
-const seed = Number(query.get("seed") ?? Math.floor(Math.random() * 2 ** 32));
+const seed = place?.seed ?? Math.floor(Math.random() * 2 ** 32);
 const random = seeded(seed);
 const path = createPath(random);
 const portal = createPortal(room, path);
 const live = freshLive();
 const game: Game = { stage: "earth", through: 0, door: 0, z: 0 };
-Object.assign(window, { __game: game, __renderer: renderer });
+
+function restartPlace(): Place | null {
+  if (live.ending?.over) return { at: "dream" };
+  if (live.ending?.running) return readPlace();
+  if (game.stage === "body" && live.body)
+    return { at: "body", zone: zoneNamed(live.body.state.zone), seed };
+  return { at: live.buried ? "mine" : "room", seed };
+}
 
 const pause = createPause(() => ({
-  retry: live.ending?.running ? () => live.ending?.retry() : null,
-  zone: (q) => {
-    q.set("seed", String(seed));
-    if (live.ending?.over) q.set("retour", "");
-    else if (game.stage === "body" && live.body) q.set("body", live.body.state.zone);
-    else if (live.buried) q.set("buried", "");
-  },
+  retry: live.ending?.running ? () => live.ending?.retry() ?? false : null,
+  place: restartPlace(),
 }));
 
 const run = createEarthRun({ renderer, scene, camera }, { portal, path, live, game });
 const memory = createWorldMemory(renderer, run);
-const { walker, look, keys } = run;
+const { keys } = run;
 function wake(): void {
   wakeAudio(live);
 }
@@ -102,7 +98,6 @@ function frame(now: number): void {
   }
   if (game.stage === "body" && live.body) {
     memory.enterBody();
-    for (const _ of indices(1, keys.boosted ? BOOST : 1)) live.body.frame(dt, false);
     live.body.frame(dt);
     return;
   }
@@ -113,8 +108,7 @@ function frame(now: number): void {
 const shown = { built: 0 };
 
 function open(): void {
-  if (live.site && (query.has("buried") || query.has("door")))
-    buryAt(run, live.site, query.has("door") ? DOOR_Z + 2.5 : query.has("x") ? walker.z : HATCH_Z);
+  if (live.site && place?.at === "mine") buryAt(run, live.site, HATCH_Z);
   live.ready = true;
   loading.classList.add("done");
 }
@@ -125,7 +119,7 @@ travel({
   path,
   random,
   seed,
-  start: startOf(query),
+  start: startOf(place),
   open,
   built(part) {
     shown.built += part;
@@ -137,6 +131,5 @@ travel({
 });
 
 followWindow(camera, renderer);
-startFromQuery(query, walker, look, enter);
 
 requestAnimationFrame(frame);

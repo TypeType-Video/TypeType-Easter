@@ -130,12 +130,6 @@ export function createEarthRun(
   const walker = createWalker();
   walker.z = 0.5;
   const look: Look = { yaw: 0, pitch: 0.02 };
-  Object.assign(window, {
-    __earthLook: look,
-    __earthCamera: camera,
-    __earthWalker: walker,
-    __earthLive: live,
-  });
   const keys = earthKeys(look);
   return {
     renderer,

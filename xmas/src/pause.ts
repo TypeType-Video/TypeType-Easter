@@ -3,13 +3,13 @@ import { HOSTED, tellHost } from "./core/host";
 import { lockPointer } from "./core/pointer-lock";
 import { readStored, store } from "./core/storage";
 import { t } from "./i18n";
-import { forgetTrial } from "./resume";
+import { forgetPlace, keepPlace, type Place } from "./place";
 
 const VOLUME = "noel-volume";
 
 export type Where = {
-  readonly zone: (query: URLSearchParams) => void;
-  readonly retry: (() => void) | null;
+  readonly place: Place | null;
+  readonly retry: (() => boolean) | null;
 };
 
 export type Pause = {
@@ -148,26 +148,21 @@ export function createPause(where: () => Where): Pause {
     const act =
       event.target instanceof Element ? event.target.closest("button")?.dataset.act : undefined;
     if (act === "resume") close();
-    else if (act === "leave") tellHost("over");
-    else if (act === "zone") {
+    else if (act === "leave") {
+      forgetPlace();
+      tellHost("over");
+    } else if (act === "zone") {
       const here = where();
-      if (here.retry) {
-        here.retry();
+      if (here.retry?.()) {
         close();
         return;
       }
-      const query = new URLSearchParams();
-      const kept = new URLSearchParams(location.search);
-      if (kept.has("immortel")) query.set("immortel", "");
-      here.zone(query);
-      location.replace(`${location.pathname}?${query.toString().replace(/=(&|$)/g, "$1")}`);
+      if (here.place) keepPlace(here.place);
+      else forgetPlace();
+      location.reload();
     } else if (act === "all") {
-      forgetTrial();
-      location.replace(
-        new URLSearchParams(location.search).has("immortel")
-          ? `${location.pathname}?immortel`
-          : location.pathname,
-      );
+      forgetPlace();
+      location.reload();
     }
   });
 

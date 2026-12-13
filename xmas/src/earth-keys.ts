@@ -1,21 +1,12 @@
 import type { Look } from "./portal";
 import { WALK } from "./walk";
 
-export const BOOST = 4;
-
-export type EarthKeys = { pressed: boolean; boosted: boolean };
+export type EarthKeys = { pressed: boolean };
 
 export function earthKeys(look: Look): EarthKeys {
-  const keys: EarthKeys = { pressed: false, boosted: false };
+  const keys: EarthKeys = { pressed: false };
   addEventListener("keydown", (event) => {
     if (event.code === "KeyE" && !event.repeat) keys.pressed = true;
-    if (event.code === "Tab") {
-      event.preventDefault();
-      keys.boosted = true;
-    }
-  });
-  addEventListener("keyup", (event) => {
-    if (event.code === "Tab") keys.boosted = false;
   });
   addEventListener("mousemove", (event) => {
     if (document.pointerLockElement === null) return;

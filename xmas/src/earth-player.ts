@@ -28,5 +28,4 @@ export async function readyPlayer(
   await later(() => prepare(renderer, scene, shotsOf(camera)));
   built(0.4);
   live.earth = earth;
-  Object.assign(window, { __earth: earth });
 }

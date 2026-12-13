@@ -8,7 +8,14 @@
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./style.css" />
     <script>
-      const back = new URLSearchParams(location.search).has("retour");
+      const back = (() => {
+        try {
+          const data = JSON.parse(sessionStorage.getItem("noel.place") ?? "null");
+          return typeof data === "object" && data !== null && data.at === "dream";
+        } catch {
+          return false;
+        }
+      })();
       if (back) document.documentElement.classList.add("back");
       const first = { modulepreload: [], fetch: [] };
       for (const [kind, files] of Object.entries(back ? {} : first))
@@ -45,7 +52,12 @@
         const out = document.getElementById("back-out");
         out.hidden = false;
         out.addEventListener("pointerdown", (event) => event.stopPropagation());
-        out.addEventListener("click", () => tell("over"));
+        out.addEventListener("click", () => {
+          try {
+            sessionStorage.removeItem("noel.place");
+          } catch {}
+          tell("over");
+        });
         tell("ready");
       }
     </script>

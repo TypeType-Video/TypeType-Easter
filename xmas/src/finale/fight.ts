@@ -74,7 +74,6 @@ export function* createFight(
   const pillPool = pillMeshes(scene);
   const fx = createHitFx();
   scene.add(fx.group);
-  Object.assign(window, { __fight: { me: you, chief: him, drag: () => drag.time } });
   const people = [me, chief];
   const w: FightWorld = {
     camera,

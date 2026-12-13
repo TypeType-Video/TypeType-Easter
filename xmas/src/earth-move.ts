@@ -1,6 +1,5 @@
 import { HATCH_Z, stoop } from "./burrow";
 import { stooped } from "./crawl";
-import { BOOST } from "./earth-keys";
 import { LANDED, landIn, restAt } from "./earth-land";
 import type { EarthRun } from "./earth-run";
 import { createFall } from "./fall";
@@ -65,7 +64,7 @@ export function moveOnEarth(run: EarthRun, dt: number): Stride {
           walker,
           input,
           live.bodyYaw,
-          dt * portal.pace * pace * (keys.boosted ? BOOST : 1),
+          dt * portal.pace * pace,
           crawling ? false : live.posture.canRun,
         )
       : false;

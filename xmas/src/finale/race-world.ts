@@ -1,6 +1,5 @@
 import type RAPIER from "@dimforge/rapier3d-compat";
 import type * as THREE from "three";
-import { NEARLY } from "../nearly";
 import type { Bend } from "./bend";
 import type { Keys } from "./keys";
 import type { Acting } from "./race-act";
@@ -8,7 +7,7 @@ import { freshActing } from "./race-act";
 import type { Blast } from "./race-blast";
 import { type Chief, freshChief } from "./race-chief";
 import type { Crowd } from "./race-crowd";
-import { FINISH, type Hall, ROWS, TILE } from "./race-hall";
+import { type Hall, ROWS, TILE } from "./race-hall";
 import type { Hazards } from "./race-hazards";
 import type { Oxygen } from "./race-oxygen";
 import type { RacePhysics } from "./race-physics";
@@ -88,20 +87,6 @@ export function freshRun(): RaceRun {
   };
 }
 
-export function probe({ player, rivals, hazards, crowd, props, chief, blast }: RaceWorld): object {
-  return {
-    player,
-    rivals,
-    hazards,
-    crowd: crowd.places,
-    props: props.list,
-    blast,
-    mood: () => chief.mood,
-  };
-}
-
-const RUN_IN = 250;
-
 export function lineUp(w: RaceWorld): void {
   const { racers, hazards, hall, fell, props, crowd, bodies, was, state } = w;
   const slots: [number, number][] = [
@@ -110,12 +95,11 @@ export function lineUp(w: RaceWorld): void {
     [1.2, -5.5],
     [-0.9, -8],
   ];
-  const from = NEARLY === "race" ? RUN_IN - FINISH : 0;
   racers.forEach((r, i) => {
     const [x, z] = slots[i] ?? [0, 0];
     Object.assign(r, {
       x,
-      z: z + from,
+      z,
       v: 0,
       dist: 0,
       wobble: 0,

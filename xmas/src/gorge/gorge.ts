@@ -143,11 +143,6 @@ export async function createGorge(
       trial.reset(0);
       bar.show(true);
     },
-    jump(t: number): void {
-      trial.reset(t);
-      bar.show(true);
-      audio.play(t);
-    },
     again(): void {
       if (state.back === 0 && trial.t < BANG) rewind(0);
     },

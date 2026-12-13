@@ -1,6 +1,5 @@
 import { DOWN, LEFT, RIGHT, UP } from "../finale/keys";
 import { gentle } from "../mercy";
-import { UNDYING } from "../undying";
 import { C, drawPill } from "./paint";
 import { at } from "./score";
 import { burst, type Threat, type World } from "./world";
@@ -76,7 +75,7 @@ export function hurtPill(w: World): void {
   const { pill, threats } = w;
   w.hurt -= w.dt;
   if (w.hurt > 0 || !threats.some((threat) => away(threat, pill.x, pill.y) < 1)) return;
-  w.hp = Math.max(UNDYING ? 1 : 0, w.hp - (gentle("duel") ? 2 : 3));
+  w.hp = Math.max(0, w.hp - (gentle("duel") ? 2 : 3));
   w.hurt = SAFE;
   w.shake = Math.max(w.shake, 3);
   w.noises.play("blesse");

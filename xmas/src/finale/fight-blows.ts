@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { UNDYING } from "../undying";
 import { PX } from "./fight-body";
 import { act } from "./fight-fighter";
 import { FLOOR, type Pad } from "./fight-moves";
@@ -61,7 +60,6 @@ export function exchange(w: FightWorld, dt: number, fighting: boolean, idle: Pad
   const his = strike(him, you);
   if (his) blows.push(his);
   roll(pills, fighters, dt, blows);
-  if (UNDYING) you.hp = Math.max(1, you.hp);
   land(w);
   w.keys.frame();
 }

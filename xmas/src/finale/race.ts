@@ -29,7 +29,7 @@ import { createSparks } from "./race-sparks";
 import { raceStage } from "./race-stage";
 import { paceOf, TURNS } from "./race-turns";
 import { showRaceHud, viewRace } from "./race-view";
-import { freshRun, LOOSE_RUN, lineUp, probe, type RaceWorld } from "./race-world";
+import { freshRun, LOOSE_RUN, lineUp, type RaceWorld } from "./race-world";
 import type { Sfx } from "./sfx";
 
 const BOOST = ["Space", "ShiftLeft", "ShiftRight"];
@@ -133,7 +133,6 @@ export function* createRace(
     blast,
     song,
   };
-  Object.assign(window, { __race: probe(world) });
   return {
     scene,
     camera,

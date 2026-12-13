@@ -1,5 +1,5 @@
-import { returning } from "./respawn";
+import { place } from "./place";
 
-await (returning()
+await (place?.at === "dream"
   ? import("./dream/start").then(({ reopenDream }) => reopenDream())
   : import("./game"));

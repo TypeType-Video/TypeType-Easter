@@ -17,7 +17,7 @@ import { DOORSTEP } from "./zones/stomach-play";
 export type BodyWorld = {
   readonly scene: THREE.Scene;
   readonly state: BodyState;
-  frame(dt: number, draw?: boolean): void;
+  frame(dt: number): void;
   readonly doorway: Doorway;
   leave(release: Release, keep: readonly THREE.Object3D[]): void;
 };
@@ -108,19 +108,6 @@ export async function createBody(
   const run: BodyRun = { parts, walker, input, look, live, state, arms, legs, idle };
   const audio = bodyAudio(Math.random);
   listen(run, audio);
-  Object.assign(window, {
-    __mat: tube.mesh.material,
-    __view: view,
-    __body: state,
-    __look: look,
-    __input: input,
-    __walker: walker,
-    __palms: organ.human.palms,
-    __human: organ.human,
-    __gutMat: parts.intestine.mesh.material,
-    __villiMat: parts.villi.mesh.material,
-    __mitral: parts.mitral.group,
-  });
   built(0.1);
   const seen = async (): Promise<void> => {
     await view.compile(parts.acts);

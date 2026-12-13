@@ -1,6 +1,5 @@
 import { createKeys, DOWN, LEFT, RIGHT, UP } from "../finale/keys";
 import { gentle } from "../mercy";
-import { UNDYING } from "../undying";
 import { vec } from "./limb";
 import { tipOf } from "./pincer";
 import { FIELD, PLANE, type Thing } from "./thing";
@@ -83,7 +82,7 @@ export function strike(me: Player, o: Thing): void {
   me.safe = gentle("fall") ? 1.8 : 0.9;
   me.hurt = 1;
   me.calm = 0;
-  if (!UNDYING) me.life = Math.max(0, me.life - WOUND[o.kind]);
+  me.life = Math.max(0, me.life - WOUND[o.kind]);
   const inward = o.kind === "fold" ? -1 : 1;
   const dx = o.kind === "hand" ? Math.cos(o.angle) : (me.x - o.x) * inward;
   const dy = o.kind === "hand" ? Math.sin(o.angle) : (me.y - o.y) * inward;

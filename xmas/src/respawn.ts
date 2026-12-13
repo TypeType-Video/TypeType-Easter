@@ -16,7 +16,3 @@ export function whiteVeil(): Veil {
     },
   };
 }
-
-export function returning(): boolean {
-  return new URLSearchParams(location.search).has("retour");
-}

@@ -18,7 +18,6 @@ export async function awaken(renderer: THREE.WebGLRenderer, pause: Pause): Promi
   const veil = drawRoom();
   const rest = new Promise((done) => setTimeout(done, WHITE));
   document.documentElement.classList.add("back");
-  history.replaceState(null, "", `${location.pathname}?retour`);
   await new Promise((done) => requestAnimationFrame(done));
   leaveCanvas(renderer);
   const { openDream } = await import("./dream/start");

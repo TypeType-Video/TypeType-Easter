@@ -40,7 +40,7 @@ export function createBodyFrame(
   run: BodyRun,
   renderer: THREE.WebGLRenderer,
   audio: BodyAudio,
-): (dt: number, draw?: boolean) => void {
+): (dt: number) => void {
   const { parts, walker, input, look, live, state } = run;
   const { cortex, stomach, swim, organ } = parts;
   const camera = parts.view.eye;
@@ -69,7 +69,7 @@ export function createBodyFrame(
   const keepEye = createEyeKeeper(run);
   const meant = new THREE.Vector3();
 
-  return (dt, draw = true) => {
+  return (dt) => {
     state.frames += 1;
     state.time += dt;
     const pushing = input.forward || input.back || input.left || input.right;
@@ -146,6 +146,6 @@ export function createBodyFrame(
     keepEye(camera.position, meant, dt);
     live.gaze.ease(camera, dt);
     parts.skin.update(dt, camera.position, reaching, live.beat.ventricle);
-    if (draw) parts.view.render();
+    parts.view.render();
   };
 }

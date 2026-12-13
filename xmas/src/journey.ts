@@ -4,23 +4,22 @@ import { roomSounds } from "./downloads";
 import { readyPlayer } from "./earth-player";
 import type { EarthRun } from "./earth-run";
 import type { Path } from "./path";
+import { type Place, type Trial, trialNamed, type Zone } from "./place";
 import { prefetchDream } from "./prefetch";
 import type { Room } from "./room";
 
-const ZONES = ["esophagus", "stomach", "intestine", "liver", "heart", "cortex"] as const;
-const FINALES = ["finale", "fin", "chute", "ending"];
-const BURIED = ["buried", "door", "x"];
-
 export type Start = {
   readonly at: "room" | "mine" | "body" | "ending";
-  readonly zone: (typeof ZONES)[number];
+  readonly zone: Zone;
+  readonly trial: Trial | null;
 };
 
-export function startOf(query: URLSearchParams): Start {
-  const zone = ZONES.find((name) => name === query.get("body"));
-  if (zone) return { at: "body", zone };
-  if (FINALES.some((name) => query.has(name))) return { at: "ending", zone: "esophagus" };
-  return { at: BURIED.some((name) => query.has(name)) ? "mine" : "room", zone: "esophagus" };
+export function startOf(found: Place | null): Start {
+  const zone = found?.zone ?? "esophagus";
+  const trial = trialNamed(found?.at);
+  if (trial) return { at: "ending", zone, trial };
+  if (found?.at === "body") return { at: "body", zone, trial };
+  return { at: found?.at === "mine" ? "mine" : "room", zone, trial };
 }
 
 export type Journey = {
@@ -39,23 +38,19 @@ async function onEarth({ run, room, path, random, seed, built }: Journey) {
   mine.catch(() => undefined);
   const [sounds] = await Promise.all([roomSounds(), readyPlayer(run, room, built)]);
   Object.assign(run.live, sounds);
-  performance.mark("noel:room");
   const { readyMine } = await mine;
   await readyMine(run, path, random, seed);
-  performance.mark("noel:mine");
 }
 
 async function inBody({ run, seed, start, built }: Journey): Promise<void> {
   const { createBody } = await import("./body");
   run.live.body = await createBody(run.renderer, seed, start.zone, built);
-  performance.mark("noel:body");
   if (start.at === "body") run.game.stage = "body";
 }
 
-async function toTheEnd({ run, built }: Journey): Promise<void> {
+async function toTheEnd({ run, start, built }: Journey): Promise<void> {
   const { createEnding } = await import("./ending/ending");
-  run.live.ending = await createEnding(run.renderer, built);
-  performance.mark("noel:ending");
+  run.live.ending = await createEnding(run.renderer, built, start.trial);
 }
 
 export async function travel(journey: Journey): Promise<void> {
@@ -68,9 +63,7 @@ export async function travel(journey: Journey): Promise<void> {
     start.at === "ending" ? null : inBody(journey),
   ]);
   await allDrawn();
-  performance.mark("noel:drawn");
   run.live.site?.door.unlock();
   open();
   await prefetchDream();
-  performance.mark("noel:dream");
 }

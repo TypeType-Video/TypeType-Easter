@@ -3,10 +3,11 @@ import { fitAspect } from "../core/aspect";
 import { setAudio } from "../core/audio-state";
 import type { Stage as FinaleStage } from "../finale/finale-live";
 import { RACE_AT } from "../gorge/gorge";
-import { at, BANG } from "../gorge/time";
+import { BANG } from "../gorge/time";
 import { countLoop } from "../loop";
 import { REPRISES } from "../music/m1-reprises";
 import { hush, wakeOnTouch } from "../pause";
+import type { Trial } from "../place";
 import { WALK } from "../walk";
 import { ASLEEP } from "./bloc";
 import { loadEndingParts } from "./ending-parts";
@@ -15,10 +16,8 @@ import { calmLook } from "./screen";
 type Stage = "idle" | "bloc" | "fall" | "finale";
 const LEAD = 0.15;
 const COUNT_IN = 1;
-const FIN = 60;
 const WHITE = BANG + 2.35;
 const CALM = calmLook();
-const FINALES: readonly FinaleStage[] = ["race", "fight", "duel", "home"];
 
 export type Ending = {
   readonly running: boolean;
@@ -26,13 +25,14 @@ export type Ending = {
   scenes(): readonly THREE.Object3D[];
   near(): readonly THREE.Object3D[];
   begin(): void;
-  retry(): void;
+  retry(): boolean;
   frame(dt: number): void;
 };
 
 export async function createEnding(
   renderer: THREE.WebGLRenderer,
   built: (part: number) => void,
+  trial: Trial | null,
 ): Promise<Ending> {
   const { ctx, dialog, bloc, gorge, music, clock, finale, screen } = await loadEndingParts(
     renderer,
@@ -40,8 +40,6 @@ export async function createEnding(
     LEAD,
   );
   const live: { stage: Stage; scored: boolean } = { stage: "idle", scored: false };
-  const api = { stage: live.stage, gorge };
-  Object.assign(window, { __ending: api });
   addEventListener("mousemove", (event) => {
     if (live.stage === "bloc" && document.pointerLockElement !== null)
       bloc.look(event.movementX * WALK.mouseSensitivity, event.movementY * WALK.mouseSensitivity);
@@ -104,13 +102,16 @@ export async function createEnding(
       bloc.start();
     },
     retry() {
-      if (live.stage === "fall") gorge.again();
-      if (live.stage !== "bloc") return;
+      if (live.stage === "fall") {
+        gorge.again();
+        return true;
+      }
+      if (live.stage !== "bloc") return false;
       gorge.audio.cancel();
       bloc.start();
+      return true;
     },
     frame(dt) {
-      api.stage = live.stage;
       const look = Object.assign(screen.look, CALM);
       if (live.stage === "bloc") underMask(dt);
       else if (live.stage === "fall") falling(dt);
@@ -120,25 +121,13 @@ export async function createEnding(
       }
     },
   };
-  const query = new URLSearchParams(location.search);
-  const jumpTo = async (bar: number): Promise<void> => {
-    wake();
-    dialog.hide();
-    await Promise.all([gorge.audio.open(), finale.rehearse()]);
-    live.stage = "fall";
-    gorge.jump(at(bar));
-    wakeOnTouch(ctx);
-  };
-  const stage = FINALES.find((name) => name === query.get("finale"));
-  if (query.has("chute")) await jumpTo(Number(query.get("chute")) || 0);
-  else if (query.has("fin")) await jumpTo(FIN);
-  else if (query.has("finale")) {
+  if (trial) {
     wake();
     dialog.hide();
     await finale.rehearse();
     score(ctx.currentTime + COUNT_IN);
-    race(stage ?? "race");
+    race(trial);
     wakeOnTouch(ctx);
-  } else if (query.has("ending")) ending.begin();
+  }
   return ending;
 }

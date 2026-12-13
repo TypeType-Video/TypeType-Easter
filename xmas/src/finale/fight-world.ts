@@ -1,5 +1,4 @@
 import * as THREE from "three";
-import { NEARLY } from "../nearly";
 import type { Brain } from "./fight-ai";
 import { type FightBody, PX } from "./fight-body";
 import type { FightCries } from "./fight-cries";
@@ -16,7 +15,6 @@ import type { Sfx } from "./sfx";
 const AGAIN = 3;
 export const ROUNDS = 1;
 export const CHIEF_HP = 42;
-const NEARLY_HP = 18;
 export const COMBO = 0.8;
 export const REACH = 6;
 
@@ -114,7 +112,7 @@ export function startFight(w: FightWorld): void {
   const { you, him, pills, limbs, physics, fx, lastHit, live, room } = w;
   place(you, W / 2 - 70);
   place(him, W / 2 + 70);
-  him.hp = NEARLY === "fight" ? NEARLY_HP : CHIEF_HP;
+  him.hp = CHIEF_HP;
   you.facing = 1;
   him.facing = -1;
   pills.length = 0;
