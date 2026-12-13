@@ -4,21 +4,26 @@ import { seeded } from "../core/random";
 import { indices } from "../core/range";
 import { INK } from "./ink";
 import { tooth } from "./pen";
-import { TURN } from "./tv-time";
+import { drawSmiley, SMILEY, SMILEY_WIDE } from "./tv-smiley";
+import { TURNS } from "./tv-time";
 
 const WIDE = 1152;
 const HIGH = 1024;
 const CREAM = "#fff3d6";
-const NAME = "TypeType";
 const INKS = [INK.red, INK.orange, INK.yellow, INK.lime, INK.sky, INK.blue, INK.purple, INK.pink];
 const PACE = 0.1;
-const PAGES = 2;
+const PAGES = 3;
+const WIDEST = 1010;
+const FACE = `"Wall PermanentMarker"`;
 const LINES = [
   { text: "thx for using", size: 138, y: 620, at: 0, page: 0 },
   { text: "TypeType", size: 196, y: 850, at: 1.4, page: 0 },
-  { text: "without u", size: 138, y: 560, at: TURN + 0.35, page: 1 },
-  { text: "TypeType", size: 196, y: 760, at: TURN + 1.4, page: 1 },
-  { text: "is nothing", size: 138, y: 930, at: TURN + 2.5, page: 1 },
+  { text: "without u", size: 138, y: 560, at: TURNS[0] + 0.35, page: 1 },
+  { text: "TypeType", size: 196, y: 760, at: TURNS[0] + 1.4, page: 1 },
+  { text: "is nothing", size: 138, y: 930, at: TURNS[0] + 2.5, page: 1 },
+  { text: "enjoy this season", size: 132, y: 560, at: TURNS[1] + 0.35, page: 2 },
+  { text: "and the holidays", size: 168, y: 740, at: TURNS[1] + 1.9, page: 2 },
+  { text: "(if u have any 😛)", size: 120, y: 915, at: TURNS[1] + 4.1, page: 2 },
 ] as const;
 
 type Letter = {
@@ -47,32 +52,41 @@ function wrote(g: CanvasRenderingContext2D, page: number): Letter[] {
   const out: Letter[] = [];
   const rand = seeded(12);
   for (const line of LINES.filter((l) => l.page === page)) {
-    g.font = `${line.size}px "Wall PermanentMarker"`;
+    g.font = `${line.size}px ${FACE}`;
+    const width = (text: string, high: number): number =>
+      [...text].reduce(
+        (sum, letter) =>
+          sum + (letter === SMILEY ? high * SMILEY_WIDE : g.measureText(letter).width),
+        0,
+      );
+    const size = line.size * Math.min(1, WIDEST / width(line.text, line.size));
+    g.font = `${size}px ${FACE}`;
     g.textBaseline = "alphabetic";
     g.lineJoin = "round";
-    const live = { x: (WIDE - g.measureText(line.text).width) / 2 };
-    const word = line.text.indexOf(NAME);
+    const live = { x: (WIDE - width(line.text, size)) / 2 };
+    const bright = line.size > 138;
     [...line.text].forEach((letter, i) => {
-      const w = g.measureText(letter).width;
-      const named = word >= 0 && i >= word && i < word + NAME.length;
-      const ink = named ? (INKS[i - word] ?? CREAM) : CREAM;
+      const w = width(letter, size);
+      const ink = bright ? (INKS[i % INKS.length] ?? CREAM) : CREAM;
       g.save();
-      g.translate(live.x + w / 2, line.y + (rand() - 0.5) * line.size * 0.07);
+      g.translate(live.x + w / 2, line.y + (rand() - 0.5) * size * 0.07);
       g.rotate((rand() - 0.5) * 0.09);
       g.fillStyle = ink;
       g.strokeStyle = ink;
-      g.lineWidth = line.size / 34;
-      for (const _ of indices(0, 3)) {
-        g.globalAlpha = 0.62;
-        g.fillText(letter, -w / 2 + (rand() - 0.5) * 3, (rand() - 0.5) * 3);
-        g.strokeText(letter, -w / 2 + (rand() - 0.5) * 4, (rand() - 0.5) * 4);
-      }
+      g.lineWidth = size / 34;
+      if (letter === SMILEY) drawSmiley(g, size, rand);
+      else
+        for (const _ of indices(0, 3)) {
+          g.globalAlpha = 0.62;
+          g.fillText(letter, -w / 2 + (rand() - 0.5) * 3, (rand() - 0.5) * 3);
+          g.strokeText(letter, -w / 2 + (rand() - 0.5) * 4, (rand() - 0.5) * 4);
+        }
       g.restore();
       out.push({
         x: live.x,
         w,
-        y: line.y - line.size * 0.92,
-        h: line.size * 1.22,
+        y: line.y - size * 0.92,
+        h: size * 1.22,
         at: line.at + i * PACE,
         blank: letter === " ",
         page: line.page,

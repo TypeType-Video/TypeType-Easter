@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import type { Dream } from "./dream";
 import { ramp, toward } from "./glsl";
-import { DARK, FILM, GONE, LOGO, OFF, ON, OUT, PRESS, REELS, SPAN, TEXT, TURN } from "./tv-time";
+import { DARK, FILM, GONE, LOGO, OFF, ON, OUT, PRESS, REELS, SPAN, TEXT, TURNS } from "./tv-time";
 import { GLASS } from "./white-size";
 
 const SNOW = 0.28;
@@ -41,7 +41,8 @@ function snowAt(t: number): number {
   const into = (t - FILM) / SPAN;
   const cut = Math.round(into);
   if (t < FILM) return since(ON + 0.3, 0.2, t);
-  if (cut > REELS) return 1 - ramp(0, SNOW, Math.abs(t - LOGO - TEXT - TURN));
+  if (cut > REELS)
+    return 1 - ramp(0, SNOW, Math.min(...TURNS.map((turn) => Math.abs(t - LOGO - TEXT - turn))));
   return 1 - ramp(0, SNOW, Math.abs(t - FILM - cut * SPAN));
 }
 
@@ -50,7 +51,7 @@ function hear({ audio }: Dream, was: number, t: number): void {
   if (passed(was, t, ON)) audio.wakeTube();
   for (const i of Array.from({ length: REELS + 1 }, (_, n) => n))
     if (passed(was, t, FILM + i * SPAN - SNOW * 0.6)) audio.turnKnob();
-  if (passed(was, t, LOGO + TEXT + TURN - SNOW * 0.6)) audio.turnKnob();
+  if (TURNS.some((turn) => passed(was, t, LOGO + TEXT + turn - SNOW * 0.6))) audio.turnKnob();
   if (passed(was, t, OFF)) audio.killTube();
   audio.tubeHum(t > ON && t < OFF ? 0.35 + 0.65 * snowAt(t) : 0);
 }
@@ -103,7 +104,7 @@ export function runTv(d: Dream, was: number, dt: number): void {
   const flicker = 1 - 0.1 * Math.abs(Math.sin(t * 7.3) * Math.sin(t * 3.1)) - 0.25 * snowAt(t);
   u.uScreen.value.set(-GLASS.x, GLASS.y, tv.front() - 0.1, lit * flicker);
   const films = Math.floor((t - FILM + SNOW * 0.6) / SPAN) + 1;
-  const last = t > LOGO + TEXT + TURN - SNOW * 0.6 ? 1 : 0;
+  const last = TURNS.filter((turn) => t > LOGO + TEXT + turn - SNOW * 0.6).length;
   const turns = Math.max(0, Math.min(REELS + 1, films)) + last;
   const [knob] = tv.knobs;
   if (knob) knob.rotation.z = toward(knob.rotation.z, -turns * 0.72, 16, dt);
