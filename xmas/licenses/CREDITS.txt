@@ -1,90 +1,103 @@
 CREDITS
 
-Music: composed for this game.
+Made for this game by Priveetee
+  The story, the places, the code, all the music, the drawings on the walls,
+  the noises and the voices of the lamp duel.
 
-Voices: made with Piper (en_US-libritts_r-medium), trained on LibriTTS-R, CC BY 4.0
-(https://www.openslr.org/141/, https://creativecommons.org/licenses/by/4.0/), then retuned and reshaped.
+The names on the walls are the people who starred TypeType and the people who help it. Thank you.
 
-Recorded sounds, all CC0 1.0, from freesound.org:
-  https://freesound.org/s/50725/  RutgerMuller
-  https://freesound.org/s/51038/  RutgerMuller
-  https://freesound.org/s/60013/  qubodup
-  https://freesound.org/s/121193/  gusgus26
-  https://freesound.org/s/125932/  alienistcog
-  https://freesound.org/s/128103/  Project_Trident
-  https://freesound.org/s/150479/  davdud101
-  https://freesound.org/s/162116/  editor_adp
-  https://freesound.org/s/167695/  R_Auten02
-  https://freesound.org/s/188238/  Yuval
-  https://freesound.org/s/190505/  gfrog
-  https://freesound.org/s/194456/  Eneasz
-  https://freesound.org/s/194687/  kingsrow
-  https://freesound.org/s/194688/  kingsrow
-  https://freesound.org/s/210867/  FocusBay
-  https://freesound.org/s/218894/  Halgrimm
-  https://freesound.org/s/221545/  joseppujol
-  https://freesound.org/s/232137/  yottasounds
-  https://freesound.org/s/244513/  JewTwinz
-  https://freesound.org/s/251759/  misosound
-  https://freesound.org/s/266014/  dasrealized
-  https://freesound.org/s/276600/  insanity54
-  https://freesound.org/s/315916/  bevibeldesign
-  https://freesound.org/s/321810/  mmasonghi
-  https://freesound.org/s/321812/  mmasonghi
-  https://freesound.org/s/348243/  newagesoup
-  https://freesound.org/s/369516/  Kinoton
-  https://freesound.org/s/394208/  saturdaysoundguy
-  https://freesound.org/s/418861/  LittleRainySeasons
-  https://freesound.org/s/438626/  craigsmith
-  https://freesound.org/s/455253/  SamuelGremaud
-  https://freesound.org/s/463719/  irisfilm
-  https://freesound.org/s/494827/  NickTimesAudio
-  https://freesound.org/s/500283/  danlucaz
-  https://freesound.org/s/501295/  JappeHallunken
-  https://freesound.org/s/510214/  heavenly-roads
-  https://freesound.org/s/523697/  adafdf
-  https://freesound.org/s/528732/  qdo
-  https://freesound.org/s/530162/  wyskoj
-  https://freesound.org/s/530163/  wyskoj
-  https://freesound.org/s/569746/  Sheyvan
-  https://freesound.org/s/593511/  szegvari
-  https://freesound.org/s/595482/  SavReese
-  https://freesound.org/s/615774/  oldrascal
-  https://freesound.org/s/618084/  sit_walk
-  https://freesound.org/s/632092/  nicotep
-  https://freesound.org/s/637823/  kyles
-  https://freesound.org/s/651473/  darcyadam
-  https://freesound.org/s/655368/  21100495
-  https://freesound.org/s/696025/  UnderASpell
-  https://freesound.org/s/703247/  xkeril
-  https://freesound.org/s/719053/  unfa
-  https://freesound.org/s/740041/  pointlessperson1
-  https://freesound.org/s/742356/  NoisyRedFox
-  https://freesound.org/s/757507/  greenlinker
-  https://freesound.org/s/767046/  ThabzMalik
-  https://freesound.org/s/767054/  ThabzMalik
-  https://freesound.org/s/784658/  music_is_wiggly_air
-  https://freesound.org/s/807403/  Logicogonist
-  https://freesound.org/s/811077/  DangerLaef
-  https://freesound.org/s/815419/  AwenAudio
-  https://freesound.org/s/841571/  TheKingOfGeeks360
-  https://freesound.org/s/843339/  loganzsound
-  https://freesound.org/s/855629/  Sadiquecat
-  https://freesound.org/s/861827/  qubodup
-  https://freesound.org/s/884958/  jsabcyan
+Voices at the end
+  Made with Piper, voice en_US-libritts_r-medium, trained on LibriTTS-R, then retuned and reshaped.
+  LibriTTS-R: CC BY 4.0, https://www.openslr.org/141/, https://creativecommons.org/licenses/by/4.0/
+  Piper: https://github.com/rhasspy/piper
 
-More sounds, CC0 1.0: Kenney (RPG Audio, Voiceover Pack: Fighter), https://kenney.nl
+Sound effects, recorded by these people on freesound.org, all CC0 1.0
+  21100495, "rock slide.wav", https://freesound.org/s/655368/
+  adafdf, "Pills hit floor_adams.wav", https://freesound.org/s/523697/
+  alienistcog, "reenactment2.aif", https://freesound.org/s/125932/
+  AwenAudio, "AAD WATER DRIPPING INTO WATER", https://freesound.org/s/815419/
+  bevibeldesign, "bang crash.aiff", https://freesound.org/s/315916/
+  craigsmith, "G39-09-Boxing Fight Bell.wav", https://freesound.org/s/438626/
+  DangerLaef, "Solo Skydive Interior Plane and Freefall", https://freesound.org/s/811077/
+  danlucaz, "Box Falling Down", https://freesound.org/s/500283/
+  darcyadam, "DCA Wood Block Break and Fall.wav", https://freesound.org/s/651473/
+  dasrealized, "Fast Crawling Bu", https://freesound.org/s/266014/
+  davdud101, "Egg Crack", https://freesound.org/s/150479/
+  editor_adp, "Water Dripping (Large Echo)", https://freesound.org/s/162116/
+  Eneasz, "wet slop plop.wav", https://freesound.org/s/194456/
+  FocusBay, "Falling In Dirt.wav", https://freesound.org/s/210867/
+  gfrog, "Rocks falling over rocks, over a steep hill, like a cliff.flac", https://freesound.org/s/190505/
+  greenlinker, "Bell Pepper Rip", https://freesound.org/s/757507/
+  gusgus26, "crack nut.wav", https://freesound.org/s/121193/
+  Halgrimm, "human grunts 2", https://freesound.org/s/218894/
+  heavenly-roads, "Crawling 1", https://freesound.org/s/510214/
+  insanity54, "body_hit.wav", https://freesound.org/s/276600/
+  irisfilm, "Underwater_Flow.wav", https://freesound.org/s/463719/
+  JappeHallunken, "didgeridoo 2", https://freesound.org/s/501295/
+  JewTwinz, "Realistic Punch", https://freesound.org/s/244513/
+  joseppujol, ""Eeeeeeeeh!" yell", https://freesound.org/s/221545/
+  jsabcyan, "rubble falling sound", https://freesound.org/s/884958/
+  kingsrow, "PieceofConcrete02.wav", https://freesound.org/s/194687/
+  kingsrow, "PieceofConcrete01.wav", https://freesound.org/s/194688/
+  Kinoton, "Energy Blast", https://freesound.org/s/369516/
+  kyles, "splash body dive into water pool.flac", https://freesound.org/s/637823/
+  LittleRainySeasons, "Brick Falling.mp3", https://freesound.org/s/418861/
+  loganzsound, "Concrete Breaks Several Denoised", https://freesound.org/s/843339/
+  Logicogonist, "slabfall 1", https://freesound.org/s/807403/
+  misosound, "BOOMING PUNCHY EXPLOSION - close, big SCHOEPS MK41.wav", https://freesound.org/s/251759/
+  mmasonghi, "Blocking Arm With Hand", https://freesound.org/s/321810/
+  mmasonghi, "Cinematic Deep Bass Rumble", https://freesound.org/s/321812/
+  music_is_wiggly_air, "heartbeat sub kick - softer", https://freesound.org/s/784658/
+  newagesoup, "PUNCH-BOXING-02.wav", https://freesound.org/s/348243/
+  NickTimesAudio, "Seamless Rocket Booster Roar & Crackle", https://freesound.org/s/494827/
+  nicotep, "heart", https://freesound.org/s/632092/
+  NoisyRedFox, "SingleKnock_Wood", https://freesound.org/s/742356/
+  oldrascal, "Stomach Growl.wav", https://freesound.org/s/615774/
+  pointlessperson1, "Cave Ambience", https://freesound.org/s/740041/
+  Project_Trident, "Wooden Floor Body Slams", https://freesound.org/s/128103/
+  qdo, "oof - qdo.wav", https://freesound.org/s/528732/
+  qubodup, "Whoosh", https://freesound.org/s/60013/
+  qubodup, "Creaking Metal Wire of Wooden Gate", https://freesound.org/s/861827/
+  R_Auten02, "Light Bulb - Round Halogen - Breaking.wav", https://freesound.org/s/167695/
+  RutgerMuller, "Footsteps on Tiles.wav", https://freesound.org/s/50725/
+  RutgerMuller, "Glass Tapped By Fingernail.wav", https://freesound.org/s/51038/
+  Sadiquecat, "Garden pickaxe hitting rock", https://freesound.org/s/855629/
+  SamuelGremaud, "PENCIL ON PAPER - 1", https://freesound.org/s/455253/
+  saturdaysoundguy, "Slingshot flyby.wav", https://freesound.org/s/394208/
+  SavReese, "Flesh being squelched.wav", https://freesound.org/s/595482/
+  Sheyvan, "Gravel Stone Dirt Debris Falling Small 1 13", https://freesound.org/s/569746/
+  sit_walk, "2022-02-06 wood creak 2.wav", https://freesound.org/s/618084/
+  szegvari, "Dark Ghostly Mine Fatory Atmo Atmosphere.wav", https://freesound.org/s/593511/
+  ThabzMalik, "Young male’s heavy breathing", https://freesound.org/s/767046/
+  ThabzMalik, "Cockroaches scurrying and scratching within a cage", https://freesound.org/s/767054/
+  TheKingOfGeeks360, "Rodents - Brown Rats; Several Babies Squeaking, Close Perspective", https://freesound.org/s/841571/
+  UnderASpell, "Stomach Groaning", https://freesound.org/s/696025/
+  unfa, "Oof (original)", https://freesound.org/s/719053/
+  wyskoj, "Light explosion near in forest.flac", https://freesound.org/s/530162/
+  wyskoj, "Heavy explosion in forest debris tree falling.flac", https://freesound.org/s/530163/
+  xkeril, "Big falling debris (crash)", https://freesound.org/s/703247/
+  yottasounds, "rock falling 010.wav", https://freesound.org/s/232137/
+  Yuval, "fabric movement t-shirt.wav", https://freesound.org/s/188238/
 
-Bodies: MakeHuman system assets, made with MPFB, CC0 1.0, https://static.makehumancommunity.org
-Ground and wall textures: Poly Haven, CC0 1.0, https://polyhaven.com
+More sound effects, CC0 1.0
+  Kenney, RPG Audio and Voiceover Pack: Fighter, https://kenney.nl
 
-Fonts:
+Bodies
+  MakeHuman system assets, made with MPFB, CC0 1.0, https://static.makehumancommunity.org
+
+Textures
+  Poly Haven, CC0 1.0, https://polyhaven.com
+    brown_mud_03, concrete_wall_008, cracked_concrete_wall, damaged_concrete_floor, dark_rock,
+    dark_rock_02, excavated_soil_wall, roots, rough_wood
+  ambientCG, WoodFloor051, CC0 1.0, https://ambientcg.com/a/WoodFloor051
+
+Fonts
   Pixelify Sans, The Pixelify Sans Project Authors, SIL OFL 1.1
   Fusion Pixel Font, TakWolf, SIL OFL 1.1
   Reenie Beanie, James Grieshaber, SIL OFL 1.1
   Permanent Marker and Rock Salt, Font Diner, Apache License 2.0
 
-Code:
+Code
   three.js, MIT, https://threejs.org
   Rapier, Dimforge, Apache License 2.0, https://rapier.rs
 
