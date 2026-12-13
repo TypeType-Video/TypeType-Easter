@@ -29,6 +29,10 @@ export function fillEntry(html: string, boot: string): string {
     (locale, text) =>
       `<p class="warning-who said" lang="${htmlLang(locale)}">${plain(text.warnWho)}</p>`,
   );
+  const title = each(
+    (locale, text) =>
+      `<p class="warning-title said" lang="${htmlLang(locale)}">${plain(text.warnTitle)}</p>`,
+  );
   const go = each(
     (locale, text) => `<span class="said" lang="${htmlLang(locale)}">${plain(text.go)}</span>`,
   );
@@ -42,6 +46,7 @@ export function fillEntry(html: string, boot: string): string {
   return html
     .replace("/*boot*/", () => boot)
     .replace("<!--who-->", () => who)
+    .replace("<!--title-->", () => title)
     .replace("<!--go-->", () => go)
     .replace("<!--warning-->", () => warning)
     .replace("<!--leave-->", () => leave);

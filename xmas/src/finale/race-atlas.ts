@@ -1,5 +1,7 @@
 import type * as THREE from "three";
 import { indices } from "../core/range";
+import { t } from "../i18n";
+import { fitText } from "./fit-text";
 import { type Atlas, canvas, rnd } from "./race-art";
 
 export function atlas(
@@ -42,17 +44,6 @@ export const PLATES = atlas(8, 8, 128, 64, (g, i, w, h) => {
   g.fillText(String(101 + i * 3), 70, h / 2 + 2);
 });
 
-const SIGN_TEXTS = [
-  "Bloc opératoire  →",
-  "←  Radiologie",
-  "Urgences  →",
-  "←  Cardiologie",
-  "Consultations  →",
-  "←  Pédiatrie",
-  "Laboratoire  →",
-  "←  Accueil",
-];
-
 export const SIGNS = atlas(2, 4, 512, 112, (g, i, w, h) => {
   g.fillStyle = "#1d3f73";
   g.fillRect(0, 0, w, h);
@@ -60,10 +51,9 @@ export const SIGNS = atlas(2, 4, 512, 112, (g, i, w, h) => {
   g.lineWidth = 4;
   g.strokeRect(8, 8, w - 16, h - 16);
   g.fillStyle = "#ffffff";
-  g.font = "bold 44px sans-serif";
   g.textAlign = "center";
   g.textBaseline = "middle";
-  g.fillText(SIGN_TEXTS[i] ?? "", w / 2, h / 2 + 2);
+  fitText(g, t.signs[i] ?? "", w / 2, h / 2 + 2, { weight: "bold", px: 44, max: w - 48 });
 });
 
 export const MISC = atlas(2, 2, 256, 256, (g, i, w, h) => {
@@ -71,9 +61,8 @@ export const MISC = atlas(2, 2, 256, 256, (g, i, w, h) => {
     g.fillStyle = "#1f9a4a";
     g.fillRect(0, 0, w, h);
     g.fillStyle = "#ffffff";
-    g.font = "bold 56px sans-serif";
     g.textAlign = "center";
-    g.fillText("SORTIE", w / 2, 190);
+    fitText(g, t.exit, w / 2, 190, { weight: "bold", px: 56, max: w - 24 });
     g.lineWidth = 12;
     g.strokeStyle = "#ffffff";
     g.beginPath();
@@ -133,8 +122,7 @@ export const MISC = atlas(2, 2, 256, 256, (g, i, w, h) => {
     g.fillStyle = "#c8202c";
     g.fillRect(0, 0, w, h);
     g.fillStyle = "#ffffff";
-    g.font = "bold 40px sans-serif";
     g.textAlign = "center";
-    g.fillText("EXTINCTEUR", w / 2, 150);
+    fitText(g, t.extinguisher, w / 2, 150, { weight: "bold", px: 40, max: w - 24 });
   }
 });

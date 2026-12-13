@@ -7,7 +7,7 @@ html, body { margin: 0; height: 100%; background: #080605; overflow: hidden; cur
 .enter { position: fixed; inset: 0; background: #000; transition: opacity 4s ease; }
 .enter.gone { opacity: 0; pointer-events: none; }
 html.back, html.back body { background: #fff; } html.back .enter { display: none; }
-.warning { position: absolute; left: 50%; top: calc(50% + 20px); width: min(36em, 86vw); transform: translateX(-50%); padding: 1em 1.4em; border: 4px solid #fff; background: #000; color: #fff; font: 400 clamp(14px, 1.5vw, 19px) / 1.45 "Pixelify Sans", monospace; font-variant-ligatures: none; text-align: left; }
+.warning { position: absolute; left: 50%; top: calc(50% + min(20px, 1vh)); width: min(38em, 86vw); transform: translateX(-50%); padding: 1em 1.4em; border: 4px solid #fff; background: #000; color: #fff; font: 400 clamp(10px, min(1.5vw, 2.15vh), 19px) / 1.45 "Pixelify Sans", monospace; font-variant-ligatures: none; text-align: left; }
 .warning p { margin: 0 0 0.55em; color: #cfc6b4; }
 .warning .warning-health { margin-bottom: 0; }
 .warning-who { font-size: 0.8em; color: rgba(255, 255, 255, 0.65) !important; }

@@ -1,4 +1,4 @@
-import { two } from "./pair";
+import { list, two } from "./pair";
 
 const ordinal = (n: number): string => (n === 1 ? "1er" : `${n}e`);
 
@@ -35,6 +35,11 @@ export const fr = {
   farewell: two("la prochaine fois,", "j'essaie pour de vrai."),
   touched: two("j'ai fait exprès."),
   missed: two("raté."),
+  help: two("dis donc, tu meurs beaucoup ?", "tu veux un coup de main ?"),
+  yes: "OUI",
+  no: "NON",
+  choose: "Flèches ou ZQSD, puis Espace",
+  refused: two("ok.", "comme tu veux."),
   pillRefuses: "La pilule refuse.",
   awake: two("ah. t'es réveillé.", "c'était pas prévu, ça."),
   heart: two("c'est ton cœur, ça ?", "il fait un boucan."),
@@ -59,6 +64,37 @@ export const fr = {
   finished: (n: number): string => `${ordinal(n)} !`,
   raceFoot:
     "Flèches ou ZQSD : diriger et accélérer · Espace : fusée (les bouteilles bleues la rechargent) · Fonce dans les autres pour les bousculer",
+  warnTitle: "Ce n'est pas un jeu d'horreur. On dirait, mais je te jure que non.",
+  lineMe: "... où je suis ?",
+  lineAne: "Il est réveillé ?! Le masque ! Le masque, vite !",
+  lineSur: "Ces p*tains de stagiaires.",
+  signs: list(
+    "Bloc opératoire  →",
+    "←  Radiologie",
+    "Urgences  →",
+    "←  Cardiologie",
+    "Consultations  →",
+    "←  Pédiatrie",
+    "Laboratoire  →",
+    "←  Accueil",
+  ),
+  posters: [
+    two("Lavez-vous", "les mains"),
+    two("Silence", "Hôpital"),
+    two("Vaccination", "grippe"),
+    two("Don du sang", "jeudi 14 h"),
+    two("Ne pas courir", "dans les couloirs"),
+    two("Port du masque", "obligatoire"),
+    two("Tabac", "interdit"),
+    two("Réunion", "du personnel"),
+  ],
+  hospital: "CHU",
+  exit: "SORTIE",
+  extinguisher: "EXTINCTEUR",
+  fragile: "FRAGILE",
+  slippery: two("ATTENTION", "SOL GLISSANT"),
+  medicalWaste: two("DASRI", "DÉCHETS DE SOINS"),
+  oxygen: two("OXYGÈNE", "MÉDICAL"),
 };
 
 export type Messages = typeof fr;

@@ -1,5 +1,5 @@
 import type { Messages } from "./fr";
-import { two } from "./pair";
+import { list, two } from "./pair";
 
 const SUFFIXES = ["th", "st", "nd", "rd"];
 
@@ -42,6 +42,11 @@ export const en: Messages = {
   farewell: two("next time,", "i'll really try."),
   touched: two("i did that on purpose."),
   missed: two("missed."),
+  help: two("look like u are dying a lot?", "want some help?"),
+  yes: "YES",
+  no: "NO",
+  choose: "Arrows or WASD, then Space",
+  refused: two("ok.", "as u want."),
   pillRefuses: "The pill refuses.",
   awake: two("ah. you're awake.", "i didn't plan this."),
   heart: two("that's your heart?", "what a racket."),
@@ -65,4 +70,35 @@ export const en: Messages = {
   finished: (n) => `${ordinal(n)}!`,
   raceFoot:
     "Arrows or WASD: steer and speed up · Space: rocket (blue bottles refill it) · Ram the others to knock them away",
+  warnTitle: "This is not a horror game. It may look like it, but I swear, no.",
+  lineMe: "... where am I?",
+  lineAne: "He's awake?! Mask! Mask, now!",
+  lineSur: "These f*cking interns.",
+  signs: list(
+    "Operating Room  →",
+    "←  Radiology",
+    "Emergency  →",
+    "←  Cardiology",
+    "Clinics  →",
+    "←  Pediatrics",
+    "Laboratory  →",
+    "←  Reception",
+  ),
+  posters: [
+    two("Wash your", "hands"),
+    two("Silence", "Hospital"),
+    two("Flu", "vaccination"),
+    two("Blood drive", "Thursday 2 pm"),
+    two("No running", "in the halls"),
+    two("Masks", "required"),
+    two("No", "smoking"),
+    two("Staff", "meeting"),
+  ],
+  hospital: "HOSPITAL",
+  exit: "EXIT",
+  extinguisher: "EXTINGUISHER",
+  fragile: "FRAGILE",
+  slippery: two("CAUTION", "WET FLOOR"),
+  medicalWaste: two("BIOHAZARD", "MEDICAL WASTE"),
+  oxygen: two("OXYGEN", "MEDICAL"),
 };

@@ -7,9 +7,9 @@ const SILENT_LETTER = 60;
 export type Line = { who: string; text: string; voice: string };
 
 export const LINES = {
-  me: { who: t.you, text: "... where am I?", voice: "me" },
-  ane: { who: t.anesthetist, text: "He's awake?! Mask! Mask, now!", voice: "ane" },
-  sur: { who: t.surgeon, text: "These f*cking interns.", voice: "sur" },
+  me: { who: t.you, text: t.lineMe, voice: "me" },
+  ane: { who: t.anesthetist, text: t.lineAne, voice: "ane" },
+  sur: { who: t.surgeon, text: t.lineSur, voice: "sur" },
 } as const satisfies Record<string, Line>;
 
 export type Dialog = {

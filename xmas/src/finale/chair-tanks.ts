@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import { range } from "../core/range";
+import { t } from "../i18n";
 import { fuse, lathe, pad, rod } from "./chair-parts";
+import { fitText } from "./fit-text";
 import { canvas } from "./race-art";
 
 const RADIUS = 0.074;
@@ -13,7 +15,7 @@ export const MOUTH = { x: APART, y: HEIGHT, z: FRONT + LONG + 0.115 } as const;
 export type TankSkins = { readonly metal: THREE.Material; readonly foam: THREE.Material };
 
 function label(color: number): THREE.Texture {
-  const t = canvas(256, 512, (g) => {
+  const texture = canvas(256, 512, (g) => {
     g.fillStyle = `#${new THREE.Color(color).getHexString()}`;
     g.fillRect(0, 0, 256, 512);
     g.fillStyle = "#f1efe8";
@@ -29,10 +31,8 @@ function label(color: number): THREE.Texture {
     g.font = "700 74px sans-serif";
     g.textAlign = "center";
     g.fillText("O₂", -62, 26);
-    g.font = "700 25px sans-serif";
-    g.fillText("OXYGÈNE", 46, -8);
-    g.font = "500 17px sans-serif";
-    g.fillText("MÉDICAL", 46, 18);
+    fitText(g, t.oxygen[0], 46, -8, { weight: 700, px: 25, max: 120 });
+    fitText(g, t.oxygen[1], 46, 18, { weight: 500, px: 17, max: 120 });
     g.restore();
     g.strokeStyle = "rgba(0,0,0,0.22)";
     for (const k of range(0, 26)) {
@@ -44,8 +44,8 @@ function label(color: number): THREE.Texture {
       g.stroke();
     }
   });
-  t.wrapS = THREE.RepeatWrapping;
-  return t;
+  texture.wrapS = THREE.RepeatWrapping;
+  return texture;
 }
 
 export function tankParts(color: number, skins: TankSkins): THREE.Object3D[] {

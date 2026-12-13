@@ -1,5 +1,5 @@
 import type { Messages } from "./fr";
-import { two } from "./pair";
+import { list, two } from "./pair";
 
 const HAN = 12;
 
@@ -11,7 +11,7 @@ export const zh: Messages = {
   go: "点击进入",
   warnWho: "进入之前",
   warnIntro: "这是一次体验：一段穿行于身体之中的旅程，有时直白，但从不为了吓人。",
-  warnBody: "内容涉及死亡与身体，包含有机体的血腥画面、非常狭窄的空间和突如其来的声响。",
+  warnBody: "内容涉及死亡与身体，有血肉模糊的画面、非常狭窄的空间和突如其来的声响。",
   warnHealth: "癫痫：闪光和闪烁的灯光可能诱发光敏感人群癫痫发作。密集恐惧症：部分墙壁布满了小孔。",
   pause: "暂停",
   resume: "继续",
@@ -34,6 +34,11 @@ export const zh: Messages = {
   farewell: two("下次，", "我会认真的。"),
   touched: two("我是故意的。"),
   missed: two("没打中。"),
+  help: two("你好像死了好多次啊？", "要帮忙吗？"),
+  yes: "要",
+  no: "不要",
+  choose: "方向键或 WASD，再按空格键",
+  refused: two("好吧。", "随你。"),
   pillRefuses: "药丸拒绝了。",
   awake: two("啊。你醒了。", "这可不在计划里。"),
   heart: two("那是你的心脏？", "吵死了。"),
@@ -56,4 +61,35 @@ export const zh: Messages = {
   ordinal: (n) => `第${n}名`,
   finished: (n) => `第${n}名！`,
   raceFoot: "方向键或 WASD：转向和加速 · 空格键：火箭（蓝色气瓶可补充）· 撞开其他人",
+  warnTitle: "这不是恐怖游戏。看起来像，但我发誓，真的不是。",
+  lineMe: "……我在哪？",
+  lineAne: "他醒了？！面罩！面罩，快！",
+  lineSur: "这群该死的实习生。",
+  signs: list(
+    "手术室  →",
+    "←  放射科",
+    "急诊  →",
+    "←  心内科",
+    "门诊  →",
+    "←  儿科",
+    "化验室  →",
+    "←  服务台",
+  ),
+  posters: [
+    two("请勤洗手", "保持清洁"),
+    two("请保持安静", "医院重地"),
+    two("流感疫苗", "接种中"),
+    two("无偿献血", "周四下午两点"),
+    two("请勿奔跑", "走廊内"),
+    two("请戴口罩", "全院必须"),
+    two("禁止吸烟", "请到室外"),
+    two("员工会议", "请准时参加"),
+  ],
+  hospital: "医院",
+  exit: "出口",
+  extinguisher: "灭火器",
+  fragile: "易碎",
+  slippery: two("小心", "地面湿滑"),
+  medicalWaste: two("医疗废物", "有感染风险"),
+  oxygen: two("氧气", "医用"),
 };

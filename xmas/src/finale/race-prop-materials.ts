@@ -1,5 +1,7 @@
 import * as THREE from "three";
 import { indices } from "../core/range";
+import { t } from "../i18n";
+import { fitText } from "./fit-text";
 
 function std(color: number, roughness = 0.6, metalness = 0): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({ color, roughness, metalness });
@@ -67,8 +69,7 @@ export const CARDBOARD = canvasMaterial(128, 128, (g) => {
   g.fillStyle = "#c9a878";
   g.fillRect(54, 0, 20, 128);
   g.fillStyle = "#3b2a1a";
-  g.font = "bold 13px sans-serif";
-  g.fillText("FRAGILE", 8, 110);
+  fitText(g, t.fragile, 8, 110, { weight: "bold", px: 13, max: 112 });
 });
 
 export const WET = canvasMaterial(128, 192, (g) => {
@@ -94,22 +95,18 @@ export const WET = canvasMaterial(128, 192, (g) => {
   g.lineTo(84, 60);
   g.stroke();
   g.fillStyle = "#111";
-  g.font = "bold 22px sans-serif";
   g.textAlign = "center";
-  g.fillText("ATTENTION", 64, 140);
-  g.font = "bold 17px sans-serif";
-  g.fillText("SOL GLISSANT", 64, 166);
+  fitText(g, t.slippery[0], 64, 140, { weight: "bold", px: 22, max: 116 });
+  fitText(g, t.slippery[1], 64, 166, { weight: "bold", px: 17, max: 116 });
 });
 
 export const DASRI = canvasMaterial(128, 128, (g) => {
   g.fillStyle = "#f2c218";
   g.fillRect(0, 0, 128, 128);
   g.fillStyle = "#111";
-  g.font = "bold 26px sans-serif";
   g.textAlign = "center";
-  g.fillText("DASRI", 64, 54);
-  g.font = "bold 12px sans-serif";
-  g.fillText("DÉCHETS DE SOINS", 64, 78);
+  fitText(g, t.medicalWaste[0], 64, 54, { weight: "bold", px: 26, max: 116 });
+  fitText(g, t.medicalWaste[1], 64, 78, { weight: "bold", px: 12, max: 116 });
 });
 
 export const FOLDERS = [
