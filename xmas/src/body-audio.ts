@@ -1,3 +1,4 @@
+import { setAudio } from "./core/audio-state";
 import { fetchSound } from "./core/sound-file";
 import { juiceSounds, type Wetness } from "./juice/sounds";
 import { speaker } from "./pause";
@@ -91,7 +92,7 @@ export function bodyAudio(random: () => number): BodyAudio {
     start() {
       if (state.stopped) return;
       if (state.context) {
-        void state.context.resume();
+        setAudio(state.context, "resume");
         return;
       }
       state.context = new AudioContext();

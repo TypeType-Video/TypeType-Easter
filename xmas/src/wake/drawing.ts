@@ -1,6 +1,6 @@
 import { asset } from "../core/asset";
 import { fetchSound } from "../core/sound-file";
-import { speaker, wakeOnTouch } from "../pause";
+import { letIn, speaker, wakeOnTouch } from "../pause";
 import { whiteVeil } from "../respawn";
 import type { Order } from "./orders";
 
@@ -22,6 +22,7 @@ export function drawingUrls(): string[] {
 
 async function scratch(): Promise<() => void> {
   const context = new AudioContext();
+  letIn(context);
   wakeOnTouch(context);
   const sound = context.createBufferSource();
   const level = context.createGain();

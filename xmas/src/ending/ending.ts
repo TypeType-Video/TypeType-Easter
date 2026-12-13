@@ -1,5 +1,6 @@
 import type * as THREE from "three";
 import { fitAspect } from "../core/aspect";
+import { setAudio } from "../core/audio-state";
 import type { Stage as FinaleStage } from "../finale/finale-live";
 import { RACE_AT } from "../gorge/gorge";
 import { at, BANG } from "../gorge/time";
@@ -47,7 +48,7 @@ export async function createEnding(
   });
   const wake = (): void => {
     hush(ctx);
-    void ctx.resume();
+    setAudio(ctx, "resume");
     renderer.toneMappingExposure = 1;
   };
   const score = (time: number): void => {

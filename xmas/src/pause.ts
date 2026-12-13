@@ -1,3 +1,4 @@
+import { setAudio } from "./core/audio-state";
 import { HOSTED, tellHost } from "./core/host";
 import { lockPointer } from "./core/pointer-lock";
 import { readStored, store } from "./core/storage";
@@ -26,12 +27,16 @@ export function speaker(context: AudioContext): AudioNode {
     state.gain.gain.value = live.volume;
     state.gain.connect(context.destination);
     outputs.set(context, state.gain);
-    if (only.size > 0 && !only.has(context)) void context.suspend();
+    if (only.size > 0 && !only.has(context)) setAudio(context, "suspend");
   }
   return state.gain;
 }
 
 const only = new Set<AudioContext>();
+
+export function letIn(context: AudioContext): void {
+  if (only.size > 0) only.add(context);
+}
 
 const HUSH = 2.5;
 
@@ -53,7 +58,7 @@ export function hush(...keep: AudioContext[]): void {
     gain.gain.setValueAtTime(gain.gain.value, now);
     gain.gain.linearRampToValueAtTime(0, now + HUSH);
     setTimeout(() => {
-      if (!only.has(context) && context.state !== "closed") void context.suspend();
+      if (!only.has(context)) setAudio(context, "suspend");
     }, HUSH * 1000);
   }
 }
@@ -67,8 +72,11 @@ export function hushFor(kept: AudioContext): void {
 }
 
 export function wakeOnTouch(ctx: AudioContext): void {
+  const wake = (): void => {
+    setAudio(ctx, "resume");
+  };
   for (const touch of ["pointerdown", "keydown"] as const)
-    addEventListener(touch, () => void ctx.resume(), { once: true });
+    addEventListener(touch, wake, { once: true });
 }
 
 export function createPause(where: () => Where): Pause {
@@ -109,7 +117,7 @@ export function createPause(where: () => Where): Pause {
     for (const context of outputs.keys()) {
       if (context.state !== "running") continue;
       held.push(context);
-      void context.suspend();
+      setAudio(context, "suspend");
     }
     menu.classList.remove("gone");
     menu.querySelector("button")?.focus();
@@ -117,7 +125,7 @@ export function createPause(where: () => Where): Pause {
   const resume = (): void => {
     if (!track.on) return;
     track.on = false;
-    for (const context of held.splice(0)) void context.resume();
+    for (const context of held.splice(0)) setAudio(context, "resume");
     menu.classList.add("gone");
   };
   const close = (): void => {

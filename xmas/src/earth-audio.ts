@@ -1,4 +1,5 @@
 import { burrowAudio } from "./burrow-audio";
+import { setAudio } from "./core/audio-state";
 import type { EarthLive } from "./earth-run";
 import { mineAudio } from "./mine-audio";
 import { zen } from "./zen";
@@ -6,9 +7,7 @@ import { zen } from "./zen";
 export function wakeAudio(live: EarthLive): void {
   if (live.left) return;
   if (live.audio) {
-    live.audio.context.resume().catch((error: unknown) => {
-      console.warn("The browser kept the sound asleep:", error);
-    });
+    setAudio(live.audio.context, "resume");
     return;
   }
   live.audio = zen(live.samples, live.effects);

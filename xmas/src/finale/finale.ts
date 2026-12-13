@@ -1,4 +1,5 @@
 import type * as THREE from "three";
+import { setAudio } from "../core/audio-state";
 import { settle } from "../core/ease";
 import type { ScreenLook } from "../ending/screen";
 import type { MusicClock } from "../music/clock";
@@ -100,7 +101,7 @@ export async function createFinale(
       hud.show(false);
       const notes = whiteNotes(QUIET);
       hush(ctx, notes);
-      void notes.resume();
+      setAudio(notes, "resume");
       music.stop(FADE);
     }
   };

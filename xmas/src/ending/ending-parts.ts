@@ -1,4 +1,5 @@
 import type * as THREE from "three";
+import { setAudio } from "../core/audio-state";
 import { startPhysics } from "../core/physics";
 import { later } from "../core/rush";
 import { breathe } from "../core/slices";
@@ -31,7 +32,7 @@ export async function loadEndingParts(
   lead: number,
 ): Promise<EndingParts> {
   const ctx = new AudioContext();
-  void ctx.suspend();
+  setAudio(ctx, "suspend");
   const out = new GainNode(ctx, { gain: 1 });
   out.connect(speaker(ctx));
   const environment = roomLight(renderer);

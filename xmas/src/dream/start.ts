@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { setAudio } from "../core/audio-state";
 import { due } from "../core/cadence";
 import { lockPointer } from "../core/pointer-lock";
 import { PACE, pace } from "../core/slices";
@@ -39,7 +40,7 @@ function keepWaking(ac: AudioContext, pause: Pause): void {
   const wake = (): void => {
     pause.start();
     if (pause.on) return;
-    void ac.resume();
+    setAudio(ac, "resume");
     lockPointer();
   };
   addEventListener("pointerdown", wake);
@@ -86,7 +87,7 @@ export function openDream(kept: Kept): Promise<void> {
 export function reopenDream(): Promise<void> {
   element("enter", HTMLElement).classList.add("gone");
   const veil = drawRoom();
-  void whiteNotes(0).resume();
+  setAudio(whiteNotes(0), "resume");
   return open(createRenderer(), {
     veil,
     rest: Promise.resolve(),

@@ -1,3 +1,4 @@
+import { setAudio } from "./core/audio-state";
 import type { EarthRun } from "./earth-run";
 import { OVER, sillOf } from "./sill";
 
@@ -13,5 +14,5 @@ export function drawEarth(run: EarthRun, dt: number): void {
   if (!body || !sill || !live.entering || walker.z > OVER + SETTLED) return;
   game.stage = "body";
   body.doorway.enter(camera, sill, look);
-  void live.audio?.context.suspend();
+  if (live.audio) setAudio(live.audio.context, "suspend");
 }
