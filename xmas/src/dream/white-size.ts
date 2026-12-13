@@ -1,0 +1,9 @@
+export const W = 2.6;
+export const D = 5.2;
+export const HIGH = 2.8;
+export const DOOR = 0.52;
+export const LINTEL = 2.12;
+export const TV = { wide: 1.9, high: 1.25, deep: 0.62, low: 0.62, split: 0.36, z: D - 0.85 };
+export const GLASS = { x: -0.27, y: 1.245, w: 1.1, h: 0.98 };
+export const KNOBS = [1.44, 1.06] as const;
+export const SKETCH = { w: 2.3, h: 2.5 };

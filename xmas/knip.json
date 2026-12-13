@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/main.ts",
+    "src/wake/worker.ts",
+    "src/i18n/boot.ts"
+  ],
+  "project": [
+    "src/**/*.ts"
+  ]
+}

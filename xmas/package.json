@@ -1,0 +1,21 @@
+{
+  "name": "typetype-xmas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build.ts",
+    "check": "biome check . && tsc --noEmit -p . && knip",
+    "serve": "ROOT=dist bun serve.js"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.3",
+    "@types/three": "0.187.0",
+    "knip": "6.56.0",
+    "typescript": "5.9.3"
+  }
+}

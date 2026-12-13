@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>/*boot*/</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TypeType X-Mas</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      const back = new URLSearchParams(location.search).has("retour");
+      if (back) document.documentElement.classList.add("back");
+      const first = { modulepreload: [], fetch: [] };
+      for (const [kind, files] of Object.entries(back ? {} : first))
+        for (const file of files) {
+          const link = document.createElement("link");
+          link.rel = kind === "fetch" ? "preload" : kind;
+          if (kind === "fetch") link.as = kind;
+          link.crossOrigin = "anonymous";
+          link.href = `./${file}`;
+          document.head.append(link);
+        }
+    </script>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="enter" class="enter">
+      <div id="loading" class="loading">
+        <div id="bar" class="heart" role="img">
+          <svg class="empty" viewBox="0 0 7 6" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="1" /><rect x="2" y="0" width="1" height="1" /><rect x="4" y="0" width="1" height="1" /><rect x="5" y="0" width="1" height="1" /><rect x="0" y="1" width="1" height="1" /><rect x="1" y="1" width="1" height="1" /><rect x="2" y="1" width="1" height="1" /><rect x="3" y="1" width="1" height="1" /><rect x="4" y="1" width="1" height="1" /><rect x="5" y="1" width="1" height="1" /><rect x="6" y="1" width="1" height="1" /><rect x="0" y="2" width="1" height="1" /><rect x="1" y="2" width="1" height="1" /><rect x="2" y="2" width="1" height="1" /><rect x="3" y="2" width="1" height="1" /><rect x="4" y="2" width="1" height="1" /><rect x="5" y="2" width="1" height="1" /><rect x="6" y="2" width="1" height="1" /><rect x="1" y="3" width="1" height="1" /><rect x="2" y="3" width="1" height="1" /><rect x="3" y="3" width="1" height="1" /><rect x="4" y="3" width="1" height="1" /><rect x="5" y="3" width="1" height="1" /><rect x="2" y="4" width="1" height="1" /><rect x="3" y="4" width="1" height="1" /><rect x="4" y="4" width="1" height="1" /><rect x="3" y="5" width="1" height="1" /></svg>
+          <svg class="full" viewBox="0 0 7 6" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="1" /><rect x="2" y="0" width="1" height="1" /><rect x="4" y="0" width="1" height="1" /><rect x="5" y="0" width="1" height="1" /><rect x="0" y="1" width="1" height="1" /><rect x="1" y="1" width="1" height="1" /><rect x="2" y="1" width="1" height="1" /><rect x="3" y="1" width="1" height="1" /><rect x="4" y="1" width="1" height="1" /><rect x="5" y="1" width="1" height="1" /><rect x="6" y="1" width="1" height="1" /><rect x="0" y="2" width="1" height="1" /><rect x="1" y="2" width="1" height="1" /><rect x="2" y="2" width="1" height="1" /><rect x="3" y="2" width="1" height="1" /><rect x="4" y="2" width="1" height="1" /><rect x="5" y="2" width="1" height="1" /><rect x="6" y="2" width="1" height="1" /><rect x="1" y="3" width="1" height="1" /><rect x="2" y="3" width="1" height="1" /><rect x="3" y="3" width="1" height="1" /><rect x="4" y="3" width="1" height="1" /><rect x="5" y="3" width="1" height="1" /><rect x="2" y="4" width="1" height="1" /><rect x="3" y="4" width="1" height="1" /><rect x="4" y="4" width="1" height="1" /><rect x="3" y="5" width="1" height="1" /><rect class="shine" x="1" y="1" width="1" height="1" /></svg>
+        </div>
+        <p class="go"><!--go--></p>
+      </div>
+      <div class="warning">
+        <!--who-->
+        <p class="warning-title" lang="en">This is not a horror game. It may look like it, but I swear, no.</p>
+        <!--warning-->
+      </div>
+      <button id="back-out" class="back-out" type="button" hidden><!--leave--></button>
+    </div>
+    <script>
+      if (window.parent !== window) {
+        const tell = (type) => window.parent.postMessage({ source: "noel", type }, "*");
+        const out = document.getElementById("back-out");
+        out.hidden = false;
+        out.addEventListener("pointerdown", (event) => event.stopPropagation());
+        out.addEventListener("click", () => tell("over"));
+        tell("ready");
+      }
+    </script>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

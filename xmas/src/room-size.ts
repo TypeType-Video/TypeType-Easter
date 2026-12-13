@@ -1,0 +1,15 @@
+export const HALF = 0.86;
+export const WALL = 0.14;
+export const DOOR_W = 0.72;
+export const LEAF_W = DOOR_W - 0.03;
+export const ROOM_H = 1.86;
+export const TILE = 0.5;
+export const DOOR_H = 1.5;
+export const LOCK_Y = DOOR_H * 0.48;
+export const SILL = 0.012;
+export const LEAF_H = DOOR_H - 0.012 - 0.006 - SILL;
+export const CASING = 0.075;
+export const LINING = 0.012;
+export const LEAF_T = 0.042;
+export const HINGE_X = -DOOR_W / 2 + LINING;
+export const SWING = Math.PI / 2;

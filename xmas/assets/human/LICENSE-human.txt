@@ -1,0 +1,4 @@
+human.glb: a body made with MakeHuman / MPFB 2.0.18 from the MakeHuman system assets
+(base mesh, "default" skeleton and weights, skin young_caucasian_male, clothes male_worksuit01 and shoes03).
+License: CC0 1.0 Universal (Public Domain Dedication), https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html

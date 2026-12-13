@@ -1,0 +1,12 @@
+export const PRESS = 1.2;
+export const OUT = [1.8, 6.4] as const;
+export const ON = 7;
+export const FILM = 7.9;
+export const SPAN = 3.7;
+export const REELS = 5;
+export const LOGO = FILM + SPAN * REELS;
+export const TEXT = 6;
+export const TURN = 5.6;
+export const OFF = LOGO + TEXT + TURN + 9;
+export const GONE = OFF + 2.6;
+export const DARK = GONE + 7.5;
