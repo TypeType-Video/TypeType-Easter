@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: var(--color-zinc-900);
+  --color-surface-strong: var(--color-zinc-800);
+  --color-surface-soft: var(--color-zinc-700);
+  --color-fg: var(--color-zinc-100);
+  --color-fg-muted: var(--color-zinc-400);
+  --color-border-strong: var(--color-zinc-700);
+  --color-accent: var(--color-blue-400);
+  --color-accent-strong: var(--color-blue-300);
+  --color-on-accent: #ffffff;
+  --color-danger: var(--color-red-400);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--color-zinc-950);
+}
