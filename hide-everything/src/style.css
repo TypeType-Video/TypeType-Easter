@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "./styles/pixel-scene-enter.css";
+@import "./styles/pixel-scene-loop.css";
+@import "./styles/pixel-intro.css";
+@import "./styles/pixel-dog.css";
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: #000000;
+}
